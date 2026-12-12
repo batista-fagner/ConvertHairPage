@@ -328,9 +328,17 @@ function trackOfferEvent(eventName: "ViewContent" | "InitiateCheckout", t: Offer
   if (window.fbq) window.fbq("track", eventName, { content_name: t.contentName }, { eventID: eventId });
   let fbclid: string | undefined;
   let clickId: string | undefined;
+  const utm: Record<string, string | undefined> = {};
   try {
     fbclid = localStorage.getItem("fbclid") || undefined;
     clickId = localStorage.getItem("click_id") || undefined;
+    // gravados pelo quiz de origem — o CRM usa no clique de compra pra
+    // atribuir a venda da Greenn ao anúncio certo
+    utm.utmSource = localStorage.getItem("utm_source") || undefined;
+    utm.utmMedium = localStorage.getItem("utm_medium") || undefined;
+    utm.utmCampaign = localStorage.getItem("utm_campaign") || undefined;
+    utm.utmContent = localStorage.getItem("utm_content") || undefined;
+    utm.utmTerm = localStorage.getItem("utm_term") || undefined;
   } catch {
     /* sem localStorage: vai sem esses dois */
   }
@@ -347,6 +355,7 @@ function trackOfferEvent(eventName: "ViewContent" | "InitiateCheckout", t: Offer
       clickId,
       fbc: readCookie("_fbc"),
       fbp: readCookie("_fbp"),
+      ...utm,
     }),
   }).catch(() => {});
 }
