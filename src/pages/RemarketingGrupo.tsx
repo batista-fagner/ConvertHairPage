@@ -37,6 +37,9 @@ const DEFAULT_FORNECEDORES: Fornecedor[] = [
   { numero: 3, diferencial: "Especialista em coloridos e loiros", detalhe: "Entrega rápida, ideal pra pedidos urgentes" },
   { numero: 4, diferencial: "Parceria internacional", detalhe: "Cabelo brasileiro, importação direta" },
   { numero: 5, diferencial: "Referência no mercado", detalhe: "Mais de 30 anos de experiência e confiança" },
+  { numero: 6, diferencial: "Indiano, abaixo do preço de mercado", detalhe: "Pra comprar mais barato e aumentar sua margem em cada venda" },
+  { numero: 7, diferencial: "Fornecedor extra", detalhe: "Revelado junto com a lista, logo após a confirmação" },
+  { numero: 8, diferencial: "Fornecedor extra", detalhe: "Revelado junto com a lista, logo após a confirmação" },
 ];
 
 const TRACKING_KEYS = ["fbclid", "utm_source", "utm_medium", "utm_campaign"] as const;
@@ -123,7 +126,7 @@ export default function RemarketingGrupo() {
         href={checkoutUrl}
         className={`group inline-flex animate-cta-pulse items-center gap-2 rounded-xl bg-gradient-to-r from-[#f4e5a1] via-[#d4af37] to-[#b8860b] px-10 py-4 text-base font-bold text-[#1a1206] transition-all duration-300 hover:brightness-110 ${className}`}
       >
-        Quero os 5 fornecedores agora
+        Quero os 8 fornecedores agora
         <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
       </a>
     ) : (
@@ -152,7 +155,7 @@ export default function RemarketingGrupo() {
                 Oferta que você já viu
               </div>
               <h1 className="mb-6 text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
-                Receba agora os <span className="gradient-gold">5 fornecedores validados</span>: cabelo 100% humano,
+                Receba agora os <span className="gradient-gold">8 fornecedores validados</span>: cabelo 100% humano,
                 sem mistura, não embola e sem golpe.
               </h1>
               <p className="mx-auto max-w-xl text-lg leading-relaxed text-white/70">
@@ -181,7 +184,7 @@ export default function RemarketingGrupo() {
                 lista antes que feche
               </h2>
               <p className="mx-auto mb-10 max-w-xl text-center text-white/70">
-                Enquanto você decide, quem já garantiu está negociando direto com os 5 fornecedores validados — sem
+                Enquanto você decide, quem já garantiu está negociando direto com os 8 fornecedores validados — sem
                 esperar, sem arriscar.
               </p>
 
@@ -202,8 +205,8 @@ export default function RemarketingGrupo() {
                 ))}
               </div>
 
-              <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {fornecedores.slice(0, 5).map((f, idx) => (
+              <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {fornecedores.slice(0, 8).map((f, idx) => (
                   <div key={idx} className="overflow-hidden rounded-2xl border border-[#d4af37]/20 bg-white/[0.03] p-3">
                     <FornecedorImage imagem={f.imagem} numero={f.numero ?? idx + 1} />
                     <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-[#d4af37]">
@@ -222,7 +225,7 @@ export default function RemarketingGrupo() {
 
                 <div className="mb-6 space-y-2.5 text-left">
                   {[
-                    "Nome e WhatsApp dos 5 fornecedores validados, liberado na hora",
+                    "Nome e WhatsApp dos 8 fornecedores validados, liberado na hora",
                     "Cabelo 100% humano, fios inteiros, pontas cheias — nada de mistura",
                     "Preço com margem boa pra você vender e aumentar o faturamento",
                     "Risco zero de golpe de fornecedor desconhecido",

@@ -9,8 +9,7 @@ import {
   Quote,
   ImageOff,
   Wallet,
-  Gift,
-} from "lucide-react";
+  } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3002/api";
 const QUIZ_SLUG = "5fornecedores";
@@ -160,18 +159,10 @@ interface SalesPage {
   faq?: Faq[];
 }
 
-// Bônus (2026-11-10): +3 fornecedores além dos 5. Só o 1º já está definido;
-// os outros 2 o sócio ainda vai confirmar — até lá aparecem sem detalhe.
-const BONUS_FORNECEDORES: { titulo: string; detalhe: string }[] = [
-  { titulo: "Indiano, abaixo do preço de mercado", detalhe: "Pra comprar mais barato e aumentar sua margem em cada venda" },
-  { titulo: "Fornecedor extra", detalhe: "Revelado junto com a lista, logo após a confirmação" },
-  { titulo: "Fornecedor extra", detalhe: "Revelado junto com a lista, logo após a confirmação" },
-];
-
 const DEFAULT: Required<SalesPage> = {
   headlineBadge: "Você está qualificada",
-  headlineTitle: "Chega de arriscar com fornecedor. Receba os 5 validados por quem já testou na prática",
-  headlineHighlight: "5 validados",
+  headlineTitle: "Chega de arriscar com fornecedor. Receba os 8 validados por quem já testou na prática",
+  headlineHighlight: "8 validados",
   headlineSubtitle:
     "Fornecedor errado é prejuízo garantido. Fornecedor certo é risco zero — cabelo de verdade, margem boa e sem susto.",
   dores: [
@@ -180,7 +171,7 @@ const DEFAULT: Required<SalesPage> = {
     { titulo: "Cliente perdido", texto: "A cliente reclama, devolve ou nunca mais compra de você por causa da qualidade." },
   ],
   ofertaBadge: "O que você recebe",
-  ofertaTitle: "5 fornecedores validados pessoalmente, prontos pra você chamar hoje",
+  ofertaTitle: "8 fornecedores validados pessoalmente, prontos pra você chamar hoje",
   ofertaSubtitle: "Cada um já foi filtrado pelos 4 critérios abaixo — o mesmo padrão usado por quem já vende cabelo todo santo dia.",
   criterios: [
     "Fios inteiros, pontas cheias",
@@ -194,6 +185,9 @@ const DEFAULT: Required<SalesPage> = {
     { numero: 3, diferencial: "Especialista em coloridos e loiros", detalhe: "Entrega rápida, ideal pra pedidos urgentes" },
     { numero: 4, diferencial: "Parceria internacional", detalhe: "Cabelo brasileiro, importação direta" },
     { numero: 5, diferencial: "Referência no mercado", detalhe: "Mais de 30 anos de experiência e confiança" },
+    { numero: 6, diferencial: "Indiano, abaixo do preço de mercado", detalhe: "Pra comprar mais barato e aumentar sua margem em cada venda" },
+    { numero: 7, diferencial: "Fornecedor extra", detalhe: "Revelado junto com a lista, logo após a confirmação" },
+    { numero: 8, diferencial: "Fornecedor extra", detalhe: "Revelado junto com a lista, logo após a confirmação" },
   ],
   valorAncoragemTexto: "Só o fornecedor principal da lista já foi avaliado publicamente em R$ 10.000 de valor percebido.",
   precoDe: "R$ 997",
@@ -205,18 +199,18 @@ const DEFAULT: Required<SalesPage> = {
   depoimentoAutor: "Relato real de uma participante do Workshop Como Vender Cabelo Todo Santo Dia",
   garantiaTitulo: "Contato direto, sem enrolação",
   garantiaTexto:
-    "Você recebe o nome e o WhatsApp de cada um dos 5 fornecedores. Se algum não responder ou não bater com o combinado, você fala com a gente e a gente resolve.",
+    "Você recebe o nome e o WhatsApp de cada um dos 8 fornecedores. Se algum não responder ou não bater com o combinado, você fala com a gente e a gente resolve.",
   jornada: [
     { titulo: "Você garante sua vaga", texto: "Confirma o pagamento e o acesso libera na hora." },
-    { titulo: "Recebe os 5 contatos", texto: "Nome e WhatsApp de cada fornecedor chegam direto pra você." },
+    { titulo: "Recebe os 8 contatos", texto: "Nome e WhatsApp de cada fornecedor chegam direto pra você." },
     { titulo: "Fala direto com eles", texto: "Sem intermediário, você negocia preço e condição na hora." },
     { titulo: "Compra com fornecedor validado", texto: "Cabelo de verdade, sem risco de golpe." },
     { titulo: "Vende com mais confiança e mais lucro" },
   ],
   ctaTitulo: "Pare de arriscar com fornecedor. Comece hoje com quem já é validado.",
-  ctaBotaoLabel: "Quero os 5 fornecedores agora",
+  ctaBotaoLabel: "Quero os 8 fornecedores agora",
   faq: [
-    { pergunta: "Funciona pra qualquer estado do Brasil?", resposta: "Sim — os 5 fornecedores atendem por WhatsApp/envio, independente de onde você está." },
+    { pergunta: "Funciona pra qualquer estado do Brasil?", resposta: "Sim — os 8 fornecedores atendem por WhatsApp/envio, independente de onde você está." },
     { pergunta: "Recebo os contatos na hora?", resposta: "Sim, o acesso é liberado automaticamente assim que o pagamento é confirmado." },
     { pergunta: "Preciso comprar uma quantidade mínima?", resposta: "Cada fornecedor tem sua própria condição — isso vem detalhado junto com o contato de cada um." },
   ],
@@ -451,8 +445,8 @@ export default function Oferta5Fornecedores() {
         title: "Tudo bem não ser o momento de investir R$ 1.000 em anúncio.",
         highlight: "Tudo bem",
         subtitle:
-          "Mas dá pra aumentar o seu lucro ainda este mês comprando cabelo direto dos 5 fornecedores que a gente já validou, por um valor que cabe no seu bolso.",
-        subtitleHighlight: "5 fornecedores que a gente já validou",
+          "Mas dá pra aumentar o seu lucro ainda este mês comprando cabelo direto dos 8 fornecedores que a gente já validou, por um valor que cabe no seu bolso.",
+        subtitleHighlight: "8 fornecedores que a gente já validou",
       }
     : {
         badge: sp.headlineBadge || DEFAULT.headlineBadge,
@@ -461,8 +455,7 @@ export default function Oferta5Fornecedores() {
         subtitle: sp.headlineSubtitle || DEFAULT.headlineSubtitle,
         subtitleHighlight: undefined as string | undefined,
       };
-  // Versão "sem estoque" fala em 8 (5 da lista + 3 de bônus); as outras seguem o texto do Quiz Builder.
-  const ctaLabel = semEstoque ? "Quero os 8 fornecedores agora" : sp.ctaBotaoLabel || DEFAULT.ctaBotaoLabel;
+  const ctaLabel = sp.ctaBotaoLabel || DEFAULT.ctaBotaoLabel;
   const dores = pick(sp.dores, DEFAULT.dores);
   const criterios = pick(sp.criterios, DEFAULT.criterios);
   const fornecedores = pick(sp.fornecedores, DEFAULT.fornecedores);
@@ -503,7 +496,7 @@ export default function Oferta5Fornecedores() {
         <div className="flex animate-marquee whitespace-nowrap">
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="mx-8 text-sm font-bold tracking-wide text-gray-900">
-              🔥 ATENÇÃO: acesso aos {semEstoque ? 8 : 5} fornecedores validados disponível por tempo limitado 🔥
+              🔥 ATENÇÃO: acesso aos 8 fornecedores validados disponível por tempo limitado 🔥
             </span>
           ))}
         </div>
@@ -651,38 +644,6 @@ export default function Oferta5Fornecedores() {
           </div>
         </section>
 
-        {/* ── 4b. Bônus: +3 fornecedores (logo antes do preço) ── */}
-        <section id="bonus" className="border-t border-border/40 pb-20 pt-16 scroll-mt-6">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto max-w-5xl">
-              <div className="mb-4 text-center">
-                <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-medium text-accent">
-                  <Gift className="h-3.5 w-3.5" />
-                  Bônus
-                </span>
-              </div>
-              <h3 className="mx-auto mb-3 max-w-2xl text-center text-2xl font-bold tracking-tight sm:text-3xl">
-                E mais <span className="gradient-text">3 fornecedores</span> de bônus
-              </h3>
-              <p className="mx-auto mb-8 max-w-xl text-center text-foreground">
-                Além dos 5 da lista, você leva mais 3 contatos validados, sem pagar nada a mais por isso.
-              </p>
-              <div className="grid gap-6 sm:grid-cols-3">
-                {BONUS_FORNECEDORES.map((b, idx) => (
-                  <div key={idx} className={`glass-card rounded-2xl p-6 ${idx === 0 ? "glow-primary" : ""}`}>
-                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15">
-                      {idx === 0 ? <Gift className="h-5 w-5 text-accent" /> : <Lock className="h-5 w-5 text-accent" />}
-                    </div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-primary">Bônus {idx + 1}</p>
-                    <h4 className="mt-1 font-semibold leading-snug">{b.titulo}</h4>
-                    <p className="mt-1 text-sm text-foreground">{b.detalhe}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* ── 5. Ancoragem de valor ── */}
         <section id="valor" className="border-t border-border/40 pb-20 pt-16 scroll-mt-6">
           <div className="container mx-auto px-4">
@@ -694,13 +655,15 @@ export default function Oferta5Fornecedores() {
 
               {hasValueStack ? (
                 <div className="my-8 mx-auto max-w-sm text-left">
-                  {fornecedoresComValor.map((f, idx) => (
+                  {fornecedores.map((f, idx) => (
                     <div
                       key={idx}
                       className="flex items-center justify-between border-b border-border/40 py-2.5 text-sm"
                     >
                       <span className="text-foreground">Fornecedor {f.numero ?? idx + 1}</span>
-                      <span className="text-foreground line-through">{f.valor}</span>
+                      <span className={parsePrice(f.valor) !== null ? "text-foreground line-through" : "text-foreground"}>
+                        {parsePrice(f.valor) !== null ? f.valor : "Incluso"}
+                      </span>
                     </div>
                   ))}
                   <div className="flex items-center justify-between pt-3 text-base font-semibold">
@@ -726,11 +689,6 @@ export default function Oferta5Fornecedores() {
                   </div>
                 </div>
               )}
-
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">
-                <Gift className="h-4 w-4" />
-                + 3 fornecedores de bônus
-              </div>
 
               <div className="mt-2">
                 {checkoutUrlWithFbclid ? (
