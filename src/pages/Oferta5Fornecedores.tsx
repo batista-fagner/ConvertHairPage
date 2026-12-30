@@ -522,7 +522,7 @@ export default function Oferta5Fornecedores() {
               <h1
                 className={`animate-fade-up-delay-1 mb-6 font-bold tracking-tight text-balance ${
                   // título curto da versão "sem estoque": maior no celular
-                  semEstoque ? "text-[2.6rem] leading-[1.1] sm:text-5xl lg:text-6xl" : "text-3xl leading-[1.15] sm:text-4xl lg:text-5xl"
+                  semEstoque ? "text-[2.6rem] leading-[1.1] sm:text-5xl lg:text-6xl" : "text-[2.25rem] leading-[1.15] sm:text-4xl lg:text-5xl"
                 }`}
               >
                 <Highlighted
