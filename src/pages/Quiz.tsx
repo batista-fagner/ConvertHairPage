@@ -21,6 +21,8 @@ interface QuizQuestion {
 }
 
 interface QuizPresentation {
+  // true = sem tela de apresentação, o quiz abre direto na pergunta 1.
+  disabled?: boolean;
   badgeTitle?: string;
   badgeSubtitle?: string;
   badgeDateLine?: string;
@@ -208,12 +210,19 @@ export default function Quiz() {
   const isPreview = slug === "preview";
   const [quiz, setQuiz] = useState<QuizData | null>(null);
   const [error, setError] = useState(false);
-  const [step, setStep] = useState<Step>({ kind: "presentation" });
+  const [rawStep, setStep] = useState<Step>({ kind: "presentation" });
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [countdown, setCountdown] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [finalBarPercent, setFinalBarPercent] = useState(FINAL_BAR_START_PERCENT);
   const finishedRef = useRef(false);
+
+  // Apresentação desativada no builder: a etapa inicial vira a pergunta 1.
+  const skipPresentation = Boolean(quiz?.presentation.disabled && quiz.questions.length);
+  const step = useMemo<Step>(
+    () => (skipPresentation && rawStep.kind === "presentation" ? { kind: "question", index: 0 } : rawStep),
+    [rawStep, skipPresentation],
+  );
 
   const tracking = useMemo(() => captureTracking(), []);
   const whatsappUrl = quiz?.whatsappUrl || DEFAULT_WA_URL;
@@ -433,8 +442,9 @@ export default function Quiz() {
     return <CleanQuiz quiz={quiz as unknown as CleanQuizData} isPreview={isPreview} tracking={tracking} />;
   }
 
-  const totalSteps = quiz.questions.length + 2; // presentação + perguntas + final
-  const stepIndex = step.kind === "presentation" ? 0 : step.kind === "final" ? totalSteps - 1 : step.index + 1;
+  const firstQuestionStep = skipPresentation ? 0 : 1;
+  const totalSteps = quiz.questions.length + firstQuestionStep + 1; // apresentação (se houver) + perguntas + final
+  const stepIndex = step.kind === "presentation" ? 0 : step.kind === "final" ? totalSteps - 1 : step.index + firstQuestionStep;
   const progressPercent = Math.min(100, Math.round(((stepIndex + 1) / totalSteps) * 100));
 
   return (
